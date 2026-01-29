@@ -1,0 +1,212 @@
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, Leaf, History, HelpCircle, BookOpen, User, Globe, Library } from 'lucide-react';
+
+const App = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    {
+      title: "Эко-теология",
+      subtitle: "Исследование связи религии и экологии",
+      icon: <Leaf className="w-16 h-16 text-green-500" />,
+      content: (
+        <div className="text-center">
+          <p className="text-xl text-gray-600 italic">"Земля — это не просто ресурс, а священное творение"</p>
+          <div className="mt-8 grid grid-cols-2 gap-4 text-left">
+            <div className="bg-green-50 p-4 rounded-lg border border-green-100">
+              <h4 className="font-bold text-green-800">Объект</h4>
+              <p className="text-sm">Отношения: Бог — Человек — Природа</p>
+            </div>
+            <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+              <h4 className="font-bold text-blue-800">Цель</h4>
+              <p className="text-sm">Преодоление экологического кризиса через духовность</p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: "1. Что это такое?",
+      subtitle: "Определение и суть",
+      icon: <BookOpen className="w-12 h-12 text-blue-500" />,
+      content: (
+        <div className="space-y-4">
+          <div className="p-4 bg-white shadow-sm border-l-4 border-blue-500 rounded">
+            <p className="text-gray-700">Это <strong>междисциплинарное направление</strong>, пересматривающее религиозные тексты с точки зрения защиты окружающей среды.</p>
+          </div>
+          <ul className="list-disc list-inside space-y-2 text-gray-600">
+            <li>Критика потребительского отношения к миру</li>
+            <li>Поиск "зеленой" этики в догматах</li>
+            <li>Обоснование ценности жизни во всех проявлениях</li>
+          </ul>
+        </div>
+      )
+    },
+    {
+      title: "2. История появления",
+      subtitle: "От критики к диалогу",
+      icon: <History className="w-12 h-12 text-orange-500" />,
+      content: (
+        <div className="relative border-l-2 border-orange-200 ml-4 pl-8 space-y-6">
+          <div className="relative">
+            <div className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-orange-500"></div>
+            <h4 className="font-bold">1967: Провокация Линна Уайта</h4>
+            <p className="text-sm text-gray-600">Статья о том, что христианство виновато в кризисе природы.</p>
+          </div>
+          <div className="relative">
+            <div className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-orange-400"></div>
+            <h4 className="font-bold">1970-80-е: Рождение дисциплины</h4>
+            <p className="text-sm text-gray-600">Теологи отвечают поиском библейских основ экологии.</p>
+          </div>
+          <div className="relative">
+            <div className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-orange-300"></div>
+            <h4 className="font-bold">2015: Глобальное признание</h4>
+            <p className="text-sm text-gray-600">Энциклика Папы Франциска "Laudato Si'".</p>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: "3. Ключевые вопросы",
+      subtitle: "О чем спорят теологи?",
+      icon: <HelpCircle className="w-12 h-12 text-purple-500" />,
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            { q: "Господство или служение?", a: "Человек — хозяин или садовник?" },
+            { q: "Внутренняя ценность", a: "Имеет ли камень или дерево права?" },
+            { q: "Эко-теодицея", a: "Где Бог во время лесных пожаров?" },
+            { q: "Будущее мира", a: "Исчезнет ли Земля или будет спасена?" }
+          ].map((item, i) => (
+            <div key={i} className="p-3 bg-purple-50 rounded-lg">
+              <h4 className="font-bold text-purple-900 text-sm">{item.q}</h4>
+              <p className="text-xs text-purple-700">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      )
+    },
+    {
+      title: "4. Методология",
+      subtitle: "Как работают эко-теологи?",
+      icon: <Globe className="w-12 h-12 text-cyan-500" />,
+      content: (
+        <div className="space-y-4">
+          <div className="flex items-start gap-3">
+            <div className="bg-cyan-100 p-2 rounded">1</div>
+            <p className="text-sm text-gray-700"><strong>Герменевтика:</strong> Поиск экологических метафор в Писании (например, "Дух Божий над водами").</p>
+          </div>
+          <div className="flex items-start gap-3">
+            <div className="bg-cyan-100 p-2 rounded">2</div>
+            <p className="text-sm text-gray-700"><strong>Критика дуализма:</strong> Отказ от жесткого разделения на "святой дух" и "грешную плоть/материю".</p>
+          </div>
+          <div className="flex items-start gap-3">
+            <div className="bg-cyan-100 p-2 rounded">3</div>
+            <p className="text-sm text-gray-700"><strong>Синтез с наукой:</strong> Использование данных биологии для описания взаимозависимости всего живого.</p>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: "5. Лица и Лидеры",
+      subtitle: "Главные мыслители современности",
+      icon: <User className="w-12 h-12 text-red-500" />,
+      content: (
+        <div className="grid grid-cols-2 gap-4 text-xs">
+          <div className="p-2 border rounded border-red-100 bg-red-50">
+            <h4 className="font-bold">Юрген Мольтман</h4>
+            <p>Протестант. Бог страдает вместе с творением.</p>
+          </div>
+          <div className="p-2 border rounded border-red-100 bg-red-50">
+            <h4 className="font-bold">Папа Франциск</h4>
+            <p>Католик. Интегральная экология.</p>
+          </div>
+          <div className="p-2 border rounded border-red-100 bg-red-50">
+            <h4 className="font-bold">Варфоломей I</h4>
+            <p>Православный. Грех против природы — это грех против Бога.</p>
+          </div>
+          <div className="p-2 border rounded border-red-100 bg-red-50">
+            <h4 className="font-bold">Салли Макфейг</h4>
+            <p>Эко-феминизм. Мир как "Тело Бога".</p>
+          </div>
+        </div>
+      )
+    },
+    {
+      title: "6. В России",
+      subtitle: "Специфика и корни",
+      icon: <Library className="w-12 h-12 text-amber-600" />,
+      content: (
+        <div className="space-y-4">
+          <p className="text-sm">В России эко-теология опирается на <strong>русскую религиозную философию</strong>:</p>
+          <div className="flex justify-between gap-2">
+            <div className="text-center p-2 flex-1 bg-amber-50 rounded">
+              <span className="font-bold block">В. Соловьев</span>
+              <span className="text-[10px]">Космическое единство</span>
+            </div>
+            <div className="text-center p-2 flex-1 bg-amber-50 rounded">
+              <span className="font-bold block">С. Булгаков</span>
+              <span className="text-[10px]">Софиология материи</span>
+            </div>
+            <div className="text-center p-2 flex-1 bg-amber-50 rounded">
+              <span className="font-bold block">О. Мумриков</span>
+              <span className="text-[10px]">Современное богословие</span>
+            </div>
+          </div>
+          <p className="text-xs text-gray-500 italic">Активно развивается в рамках "христианской экологии" при РПЦ.</p>
+        </div>
+      )
+    }
+  ];
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-[500px]">
+        {/* Header */}
+        <div className="p-6 border-b border-gray-100 flex items-center gap-4 bg-gradient-to-r from-green-50 to-white">
+          {slides[currentSlide].icon}
+          <div>
+            <h1 className="text-2xl font-bold text-gray-800">{slides[currentSlide].title}</h1>
+            <p className="text-green-600 font-medium">{slides[currentSlide].subtitle}</p>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="flex-grow p-8 flex flex-col justify-center">
+          {slides[currentSlide].content}
+        </div>
+
+        {/* Footer / Navigation */}
+        <div className="p-4 bg-gray-50 flex items-center justify-between border-t border-gray-100">
+          <button 
+            onClick={prevSlide}
+            className="p-2 rounded-full hover:bg-white hover:shadow transition-all text-gray-400 hover:text-green-600"
+          >
+            <ChevronLeft className="w-8 h-8" />
+          </button>
+          
+          <div className="flex gap-2">
+            {slides.map((_, i) => (
+              <div 
+                key={i} 
+                className={`w-2 h-2 rounded-full transition-all ${i === currentSlide ? 'bg-green-500 w-6' : 'bg-gray-300'}`}
+              />
+            ))}
+          </div>
+
+          <button 
+            onClick={nextSlide}
+            className="p-2 rounded-full hover:bg-white hover:shadow transition-all text-gray-400 hover:text-green-600"
+          >
+            <ChevronRight className="w-8 h-8" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
